@@ -1,11 +1,20 @@
 import streamlit as st # used to build the app UI (buttons, inputs, text)
 import numpy as np # used to handle numbers (arrays)
 import pickle # used to load the trained model
+import os
 
-model = pickle.load(open("model.pkl", "rb"))
-''' "model.pkl" -> file where your trained model is saved
-"rb" -> read binary mode
-pickle.load() -> loads the model into memory- > Soo now model is ready to predict '''
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "model.pkl")
+
+try:
+    with open(MODEL_PATH, "rb") as f:
+        model = pickle.load(f)
+except FileNotFoundError:
+    st.error(f"Could not find model.pkl at {MODEL_PATH}. Please add model.pkl to the repo root.")
+    st.stop()
+except Exception as e:
+    st.error(f"Error loading model.pkl: {e}")
+    st.stop()
 
 st.title("Rental Price Producer")
 
